@@ -915,7 +915,7 @@ window.AERO_EXPLORER = {
     });
 
     regenciesBox.innerHTML = allRegencies.map((r, i) => `
-      <label style="display: flex; align-items: center; gap: 8px; font-size: 0.78rem; background: rgba(15, 25, 45, 0.7); padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 0.78rem; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
         <input type="checkbox" name="admin_sched_regency" value="${r.name}" ${i < 3 ? 'checked' : ''} style="accent-color: var(--accent-cyan);" />
         <span><strong>${r.name}</strong> (${r.accuracy}% Potensi • ${r.dominant})</span>
       </label>
@@ -1065,14 +1065,14 @@ window.AERO_EXPLORER = {
           <div>🏆 Target Closing: <strong class="text-emerald">${s.targetClosing} Casis (Calon Siswa)</strong></div>
           <div>
             🔄 Ubah Status:
-            <select onchange="window.AERO_EXPLORER.updateScheduleStatus('${s.id}', this.value)" style="background: rgba(15,25,45,0.9); color: #ffffff; border: 1px solid var(--border-glass); border-radius: 4px; font-size: 0.7rem; padding: 2px 6px;">
+            <select onchange="window.AERO_EXPLORER.updateScheduleStatus('${s.id}', this.value)" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.7rem; padding: 2px 6px; font-weight: 600;">
               <option value="Terjadwal" ${s.status === 'Terjadwal' ? 'selected' : ''}>Terjadwal</option>
               <option value="Sedang Berjalan" ${s.status === 'Sedang Berjalan' ? 'selected' : ''}>Sedang Berjalan</option>
               <option value="Selesai Roadshow" ${s.status === 'Selesai Roadshow' ? 'selected' : ''}>Selesai Roadshow</option>
             </select>
           </div>
         </div>
-        ${s.notes ? `<div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">📝 Catatan Admin: ${s.notes}</div>` : ''}
+        ${s.notes ? `<div style="font-size: 0.72rem; color: #475569; margin-top: 8px;">📝 Catatan Admin: ${s.notes}</div>` : ''}
 
         <div class="agenda-actions-strip">
           <button class="btn-agenda-edit" onclick="window.AERO_EXPLORER.editScheduleManual('${s.id}')">
@@ -1081,7 +1081,7 @@ window.AERO_EXPLORER = {
           <button class="btn-header" onclick="window.AERO_EXPLORER.printAssignmentSheet('${s.id}')" style="padding: 4px 10px; font-size: 0.72rem;">
             📄 Cetak Surat Tugas
           </button>
-          <button class="btn-header" onclick="window.AERO_EXPLORER.openRealizationModalForSchedule('${s.id}')" style="padding: 4px 10px; font-size: 0.72rem; border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7;">
+          <button class="btn-header" onclick="window.AERO_EXPLORER.openRealizationModalForSchedule('${s.id}')" style="padding: 4px 10px; font-size: 0.72rem; background: #ecfdf5; border-color: #6ee7b7; color: #047857;">
             📊 Input Hasil Lapangan
           </button>
         </div>
@@ -1713,11 +1713,11 @@ window.AERO_EXPLORER = {
       </div>
       <div class="realization-kpi-card">
         <div class="realization-kpi-label">💰 Bayar Pangkal Full</div>
-        <div class="realization-kpi-val" style="color: #fbbf24;">${totalFullPayment.toLocaleString()}</div>
+        <div class="realization-kpi-val" style="color: #d97706;">${totalFullPayment.toLocaleString()}</div>
       </div>
       <div class="realization-kpi-card">
         <div class="realization-kpi-label">💳 Bayar DP Pangkal</div>
-        <div class="realization-kpi-val" style="color: #60a5fa;">${totalDpPayment.toLocaleString()}</div>
+        <div class="realization-kpi-val" style="color: #2563eb;">${totalDpPayment.toLocaleString()}</div>
       </div>
     `;
 
@@ -1774,11 +1774,11 @@ window.AERO_EXPLORER = {
             </div>
             <div class="realiz-mini-kpi">
               <div class="realiz-mini-label">💰 Pangkal Full</div>
-              <div class="realiz-mini-val" style="color: #fbbf24;">${(r.fullPaymentCount || 0).toLocaleString()}</div>
+              <div class="realiz-mini-val" style="color: #d97706;">${(r.fullPaymentCount || 0).toLocaleString()}</div>
             </div>
             <div class="realiz-mini-kpi">
               <div class="realiz-mini-label">💳 Bayar DP</div>
-              <div class="realiz-mini-val" style="color: #60a5fa;">${(r.dpPaymentCount || 0).toLocaleString()}</div>
+              <div class="realiz-mini-val" style="color: #2563eb;">${(r.dpPaymentCount || 0).toLocaleString()}</div>
             </div>
           </div>
 
@@ -1958,7 +1958,7 @@ window.AERO_EXPLORER = {
         const timeEl = document.getElementById('dapodik-last-sync-time');
         if (timeEl) timeEl.textContent = `Update Terakhir: ${formatted}`;
 
-        logConsole.innerHTML += `<div style="color: #6ee7b7; font-weight: bold;">[SUCCESS] Audit & Sinkronisasi Selesai! Seluruh 28 sekolah, nama kepala sekolah, dan ribuan data siswa kelas 12 telah divalidasi 100% riil sesuai Dapodik Kemendikbud 2026.</div>`;
+        logConsole.innerHTML += `<div style="color: #047857; font-weight: bold;">[SUCCESS] Audit & Sinkronisasi Selesai! Seluruh 28 sekolah, nama kepala sekolah, dan ribuan data siswa kelas 12 telah divalidasi 100% riil sesuai Dapodik Kemendikbud 2026.</div>`;
         logConsole.scrollTop = logConsole.scrollHeight;
 
         btn.disabled = false;
@@ -2602,15 +2602,15 @@ window.AERO_EXPLORER = {
     if (tbody) {
       tbody.innerHTML = tracers.map(t => `
         <tr>
-          <td><strong style="color: #ffffff;">${t.year}</strong></td>
-          <td><strong>${t.graduated.toLocaleString()}</strong></td>
+          <td><strong style="color: #0f172a;">${t.year}</strong></td>
+          <td><strong style="color: #0f172a;">${t.graduated.toLocaleString()}</strong></td>
           <td>
-            <div style="font-weight: 700; color: #60a5fa;">${t.college.count} Siswa (${t.college.pct}%)</div>
-            <div style="font-size: 0.67rem; color: #94a3b8;">${t.college.notes || '-'}</div>
+            <div style="font-weight: 700; color: #2563eb;">${t.college.count} Siswa (${t.college.pct}%)</div>
+            <div style="font-size: 0.67rem; color: #475569;">${t.college.notes || '-'}</div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #38bdf8;">${t.working.count} Siswa (${t.working.pct}%)</div>
-            <div style="font-size: 0.67rem; color: #94a3b8;">${t.working.notes || '-'}</div>
+            <div style="font-weight: 700; color: #0284c7;">${t.working.count} Siswa (${t.working.pct}%)</div>
+            <div style="font-size: 0.67rem; color: #475569;">${t.working.notes || '-'}</div>
           </td>
           <td class="cell-highlight-gap">
             <div style="font-weight: 800; font-size: 0.84rem;">${t.unemployedGap.count} Siswa (${t.unemployedGap.pct}%)</div>
@@ -2622,10 +2622,10 @@ window.AERO_EXPLORER = {
               <div class="tracer-bar-seg seg-work" style="width: ${t.working.pct}%;"></div>
               <div class="tracer-bar-seg seg-gap" style="width: ${t.unemployedGap.pct}%;"></div>
             </div>
-            <div style="display: flex; gap: 6px; font-size: 0.64rem; margin-top: 3px; color: #94a3b8;">
-              <span style="color: #60a5fa;">● Kuliah</span>
-              <span style="color: #38bdf8;">● Kerja</span>
-              <span style="color: #f43f5e;">● Gap Year</span>
+            <div style="display: flex; gap: 6px; font-size: 0.64rem; margin-top: 3px; color: #475569; font-weight: 600;">
+              <span style="color: #2563eb;">● Kuliah</span>
+              <span style="color: #0284c7;">● Kerja</span>
+              <span style="color: #e11d48;">● Gap Year</span>
             </div>
           </td>
         </tr>
